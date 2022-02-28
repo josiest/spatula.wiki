@@ -11,14 +11,14 @@ Concepts and tools for working with spatial directions.
 # Reference
 
 - [ranged enums](#ranged-enums)
+  - [`concept sp::ranged_enum`](#concept-spranged_enum)
   - [`struct sp::enum_size`](#struct-spenum_size)
   - [alias `sp::enum_size_v`](#alias-spenum_size_v)
-  - [`concept sp::ranged_enum`](#concept-spranged_enum)
 - [defined directions](#defined-directions)
   - [`enum sp::cardinal::direction_name`](#enum-spcardinaldirection_name)
 - [direction conversions](#direction-conversions)
-  - [`struct sp::enum_to_vector`](#struct-spenum_to_vector)
   - [`Vector sp::direction_as(dir)`](#Vector-spdirection_asdir)
+  - [`struct sp::enum_to_vector`](#struct-spenum_to_vector)
 
 # ranged enums
 
