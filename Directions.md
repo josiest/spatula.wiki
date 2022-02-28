@@ -29,16 +29,40 @@ provide users with the flexibility of choosing their own vector type, and even
 [defining conversion functions](#struct-spenumtovector) for their own custom
 direction types.
 
-# directions reference
+# direction conversions
 
-- [ranged enums](#ranged-enums)
-  - [`sp::ranged_enum`](#spranged_enum)
-  - [`sp::enum_size` and `sp::enum_size_v`](#spenum_size)
-- [named directions](#named-directions)
-  - [`sp::cardinal::direction_name`](#spcardinaldirection_name)
-- [direction conversions](#direction-conversions)
-  - [`sp::direction_as`](#spdirection_asdir)
-  - [`sp::enum_to_vector`](#spenum_to_vector)
+## `sp::direction_as`
+<pre>
+<code><!-- language: lang-cpp -->template&lt;<a href="">sp::field_constructible</a> Vector, <a href="https://github.com/josiest/spatula/wiki/Directions#spranged_enum">sp::ranged_enum</a> Direction>
+Vector const & sp::direction_as(Direction dir);
+</code></pre>
+Convert a direction from a `ranged_enum` to a unit-vector
+
+### Parameters
+- `dir` the direction to represent
+
+### Return
+A unit-vector representing the input direction
+
+### Examples
+```cpp
+#include <SDL2/SDL.h>
+auto const & north = sp::direction_as<SDL_Point>(sp::cardinal::north);
+```
+
+## `sp::enum_to_vector`
+
+# named directions
+
+## `sp::cardinal::direction_name`
+<pre><code>enum sp::cardinal::direction_name;</code></pre>
+The cardinal directions
+
+### Members
+- `sp::cardinal::north`
+- `sp::cardinal::east`
+- `sp::cardinal::south`
+- `sp::cardinal::west`
 
 # ranged enums
 
@@ -47,13 +71,13 @@ direction types.
 <pre>
 <code>template&lt;class Enum>
 concept sp::ranged_enum = <a href="https://en.cppreference.com/w/cpp/types/is_enum">std::is_enum_v</a>&lt;Enum> and
-                          <a href="https://en.cppreference.com/w/cpp/concepts/convertible_to">std::convertible_to</a>&lt;<a href="">sp::enum_size_v</a>&lt;Enum>, <a href="https://en.cppreference.com/w/cpp/types/size_t">std::size_t</a>>;</code>
+                          <a href="https://en.cppreference.com/w/cpp/concepts/convertible_to">std::convertible_to</a>&lt;<a href="https://github.com/josiest/spatula/wiki/Directions#spenum_size">sp::enum_size_v</a>&lt;Enum>, <a href="https://en.cppreference.com/w/cpp/types/size_t">std::size_t</a>>;</code>
 </pre>
 
 ### Semantic requirements
 
 An enum with sequential underlying values defined on the interval
-[0, [`sp::enum_size_v<Enum>`](spenum_size_v)).
+[0, [`sp::enum_size_v<Enum>`](#spenum_size)).
 
 ## `sp::enum_size`
 <pre>
@@ -70,34 +94,3 @@ Determine the number of elements an enum type defines.
 <code>template&lt;class Enum></code> requires <a href="https://en.cppreference.com/w/cpp/types/is_enum">std::is_enum_v</a>&lt;Enum>
 using enum_size_v = enum_size&lt;Enum>::value;</code>
 </pre>
-
-# named directions
-
-## `sp::cardinal::direction_name`
-<pre><code>enum sp::cardinal::direction_name;</code></pre>
-The cardinal directions
-
-### Members
-- `cardinal::north`
-- `cardinal::east`
-- `cardinal::south`
-- `cardinal::west`
-
-## `sp::direction_as`
-<pre>
-<code><!-- language: lang-cpp -->template&lt;<a href="">sp::field_constructible</a> Vector, <a href="">sp::ranged_enum</a> Direction>
-Vector const & sp::direction_as(Direction dir);
-</code></pre>
-Convert a direction from a `ranged_enum` to a unit-vector
-
-### Parameters
-- `dir` the direction to represent
-
-### Return
-A unit-vector representing the input direction
-
-### Examples
-```cpp
-#include <SDL2/SDL.h>
-auto const & north = sp::direction_as<SDL_Point>(sp::cardinal::north);
-```
