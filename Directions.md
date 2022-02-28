@@ -1,4 +1,3 @@
-# geometry/directions.hpp
 Concepts and tools for working with spatial directions.
 
 # Overview
