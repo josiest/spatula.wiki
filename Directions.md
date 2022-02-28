@@ -21,7 +21,7 @@ unit vector with the value `(0, 1)`. The function
 [`sp::direction_as`](#Vector-direction_asdir) takes a direction enum, in this
 case with the type
 [`sp::cardinal::direction_name`](#enum-spcardinaldirection_name), and gives back
-a unit-vector with the specified type, that corresponds to the direction we gave
+a unit vector with the specified type, that corresponds to the direction we gave
 it.
 
 The [`sp::direction_as`](#Vector-direction_asdir) function is designed to
@@ -34,23 +34,49 @@ direction types.
 ## `sp::direction_as`
 <pre>
 <code><!-- language: lang-cpp -->template&lt;<a href="">sp::field_constructible</a> Vector, <a href="https://github.com/josiest/spatula/wiki/Directions#spranged_enum">sp::ranged_enum</a> Direction>
-Vector const & sp::direction_as(Direction dir);
+Vector sp::direction_as(Direction dir);
 </code></pre>
-Convert a direction from a `ranged_enum` to a unit-vector
+Convert a direction from a `ranged_enum` to a unit vector
 
 ### Parameters
-- `dir` the direction to represent
+`dir` - the direction to convert to a vector
 
 ### Return
-A unit-vector representing the input direction
+A unit vector representing the input direction
 
 ### Examples
 ```cpp
 #include <SDL2/SDL.h>
-auto const & north = sp::direction_as<SDL_Point>(sp::cardinal::north);
+auto const north = sp::direction_as<SDL_Point>(sp::cardinal::north);
 ```
 
 ## `sp::enum_to_vector`
+<pre><code>template&lt;<a href="">sp::ranged_enum</a> Enum, class Vector></code>
+struct enum_to_vector;
+</pre>
+A specializable template function object for converting a direction enum to a
+vector.
+
+### Member functions
+- [`operator()`](#spenum_to_vectoroperator) - convert an enum to a unit vector
+
+### Standard specializations
+
+<pre>
+<code>template&lt;<a href="">sp::field_2d_constructible</a> Vector>
+    requires <a href="">std::construtible_from</a>&lt;<a href="">sp::scalar_field_t</a>&lt;Vector>, int>
+sp::enum_to_vector<<a href="">sp::cardinal::direction_name</a>, Vector>;</code>
+</pre>
+
+## `sp::enum_to_vector::operator()`
+<pre><code>Vector sp::enum_to_vector&lt;Enum, Vector>::operator()(Enum dir) const;</code>
+</pre>
+
+### Parameters
+`dir` - the direction to convert to an enum
+
+### Returns
+A unit vector representing the input direction
 
 # named directions
 
@@ -59,10 +85,10 @@ auto const & north = sp::direction_as<SDL_Point>(sp::cardinal::north);
 The cardinal directions
 
 ### Members
-- `sp::cardinal::north`
-- `sp::cardinal::east`
-- `sp::cardinal::south`
-- `sp::cardinal::west`
+`sp::cardinal::north`  
+`sp::cardinal::east`  
+`sp::cardinal::south`  
+`sp::cardinal::west`
 
 # ranged enums
 
@@ -86,7 +112,7 @@ struct enum_size;</code>
 </pre>
 Determine the number of elements an enum type defines.
 
-### Fields
+### Member fields
 - <code><a href="https://en.cppreference.com/w/cpp/types/size_t">std::size_t</a> value</code> - the number of enum values
 
 ### Helper variable template
