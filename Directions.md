@@ -29,17 +29,16 @@ provide users with the flexibility of choosing their own vector type, and even
 [defining conversion functions](#struct-spenumtovector) for their own custom
 direction types.
 
-# Reference
+# directions reference
 
 - [ranged enums](#ranged-enums)
-  - [`concept sp::ranged_enum`](#concept-spranged_enum)
-  - [`struct sp::enum_size`](#struct-spenum_size)
-  - [alias `sp::enum_size_v`](#alias-spenum_size_v)
-- [defined directions](#defined-directions)
-  - [`enum sp::cardinal::direction_name`](#enum-spcardinaldirection_name)
+  - [`sp::ranged_enum`](#spranged_enum)
+  - [`sp::enum_size` and `sp::enum_size_v`](#spenum_size)
+- [named directions](#named-directions)
+  - [`sp::cardinal::direction_name`](#spcardinaldirection_name)
 - [direction conversions](#direction-conversions)
-  - [`Vector sp::direction_as(dir)`](#Vector-spdirection_asdir)
-  - [`struct sp::enum_to_vector`](#struct-spenum_to_vector)
+  - [`sp::direction_as`](#spdirection_asdir)
+  - [`sp::enum_to_vector`](#spenum_to_vector)
 
 # ranged enums
 
@@ -47,22 +46,36 @@ direction types.
 
 <pre>
 <code>template&lt;class Enum>
-concept ranged_enum = <a href="">std::is_enum_v</a>&lt;Enum> and
-                      <a href="">std::convertible_t</a>&lt;<a href="">sp::enum_size_v</a>&lt;Enum>, <a href="">std::size_t</a>></code>
+concept sp::ranged_enum = <a href="https://en.cppreference.com/w/cpp/types/is_enum">std::is_enum_v</a>&lt;Enum> and
+                          <a href="https://en.cppreference.com/w/cpp/concepts/convertible_to">std::convertible_to</a>&lt;<a href="">sp::enum_size_v</a>&lt;Enum>, <a href="https://en.cppreference.com/w/cpp/types/size_t">std::size_t</a>>;</code>
 </pre>
 
-### Semantic Requirements
+### Semantic requirements
 
 An enum with sequential underlying values defined on the interval
-[0, [`sp::enum_size_v<Enum>`](alias-spenum_size_v)).
+[0, [`sp::enum_size_v<Enum>`](spenum_size_v)).
+
+## `sp::enum_size`
+<pre>
+<code>template&lt;class Enum> requires <a href="https://en.cppreference.com/w/cpp/types/is_enum">std::is_enum_v</a>&lt;Enum>
+struct enum_size;</code>
+</pre>
+Determine the number of elements an enum type defines.
+
+### Fields
+- <code><a href="https://en.cppreference.com/w/cpp/types/size_t">std::size_t</a> value</code> - the number of enum values
+
+### Helper variable template
+<pre>
+<code>template&lt;class Enum></code> requires <a href="https://en.cppreference.com/w/cpp/types/is_enum">std::is_enum_v</a>&lt;Enum>
+using enum_size_v = enum_size&lt;Enum>::value;</code>
+</pre>
+
+# named directions
 
 ## `sp::cardinal::direction_name`
+<pre><code>enum sp::cardinal::direction_name;</code></pre>
 The cardinal directions
-
-### Signautre
-```cpp
-enum sp::cardinal::direction_name;
-```
 
 ### Members
 - `cardinal::north`
